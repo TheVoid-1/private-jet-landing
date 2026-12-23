@@ -8,7 +8,7 @@ const errs=[]; p.on('console',m=>['error','warning'].includes(m.type())&&errs.pu
 await p.goto(process.env.URL||'http://localhost:4173/',{waitUntil:'networkidle'}); await p.waitForTimeout(700)
 for(const q of pts.split(',')){
   await p.evaluate(q=>{const st=document.querySelector('.stage'),L=st.offsetHeight-innerHeight
-    const y=q==='a'?st.offsetHeight-innerHeight*.12:q==='b'?document.querySelector('.cabin').getBoundingClientRect().top+scrollY-innerHeight*.05:q==='c'?document.querySelector('.request').getBoundingClientRect().top+scrollY:q==='d'?1e9:+q*L
+    const y=q==='a'?st.offsetHeight-innerHeight*.12:q==='b'?document.querySelector('.cabin').getBoundingClientRect().top+scrollY-innerHeight*.05:q==='e'?document.querySelector('.cabin-text').getBoundingClientRect().top+scrollY-innerHeight*.3:q==='c'?document.querySelector('.request').getBoundingClientRect().top+scrollY:q==='d'?1e9:+q*L
     scrollTo({top:y,behavior:'instant'})},q)
   await p.waitForTimeout(w>3000?900:500); await p.screenshot({path:`${out}/${w}${tag}-${q}.png`,timeout:60000})
 }

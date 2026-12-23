@@ -6,7 +6,7 @@
   --ink:#231b16;
   --amber:#e8b98a;      /* the light on the reveal, used for focus and errors */
   --edge:clamp(1.25rem,3.4vw,9rem);
-  font-size:max(16px,1.04vw);
+  font-size:max(16px,calc(16px + (100vw - 1440px)*.0158));
 }
 *{box-sizing:border-box;margin:0}
 html{background:var(--cabin);-webkit-text-size-adjust:100%}
@@ -72,14 +72,14 @@ input:focus-visible{outline-offset:.08em}
 .errors{list-style:none;padding:0;color:var(--amber);font-size:1.05rem;margin-top:1.2rem}
 .errors li:not(:empty){margin-top:.4rem}
 .send{display:flex;align-items:center;gap:2rem;margin-top:clamp(2rem,3.4vw,8rem)}
-.send p{max-width:29em;color:#b9aa9c;font-size:.95rem}
+.send p{max-width:29em;color:#b9aa9c;font-size:1.05rem}
 button{font:inherit;font-size:1.15rem;font-weight:500;letter-spacing:-.02em;color:var(--ink);background:var(--sand);border:0;border-radius:0;padding:1.15em 1.7em;white-space:nowrap;cursor:pointer;transition:background .2s}
 button:hover{background:#fff}
 button:active{background:var(--amber)}
 .done{font-size:1.3rem;max-width:34em;margin-top:2rem}
 .done:empty{display:none}
 .enormous{font-size:26.45vw;font-weight:500;line-height:.76;letter-spacing:-.075em;white-space:nowrap;margin:clamp(5rem,9vw,22rem) 0 0;padding:0 0 .2em calc(var(--edge)*.55);color:var(--sand)}
-footer{display:flex;justify-content:space-between;gap:1rem 2rem;flex-wrap:wrap;padding:1.6rem var(--edge) 2rem;font-size:.95rem;color:#b9aa9c}
+footer{display:flex;justify-content:space-between;gap:1rem 2rem;flex-wrap:wrap;padding:1.6rem var(--edge) 2rem;font-size:1rem;color:#b9aa9c}
 
 @media (max-aspect-ratio:1/1){
   .js .sky{display:block;inset:-12.5%;will-change:transform;transform:scale(.8)}
@@ -92,7 +92,7 @@ footer{display:flex;justify-content:space-between;gap:1rem 2rem;flex-wrap:wrap;p
   .right{top:auto;bottom:9svh}
   .landing{font-size:25vw}
   .soft{top:17vh}.land{bottom:19vh}
-  .jet{width:150vw;left:-14vw;top:calc(50% - 19.7vw)}
+  .jet{width:128vw;left:7vw;top:calc(50% - 16.8vw)}
   .cabin img{aspect-ratio:4/5;object-position:60% 50%}
   .cabin-text{grid-template-columns:1fr;gap:1.5rem}
   .send{flex-direction:column;align-items:flex-start;gap:1.4rem}
