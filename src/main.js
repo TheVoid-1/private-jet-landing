@@ -1,4 +1,5 @@
 import Lenis from 'lenis'
+import { calendar, iso, parse } from './calendar.js'
 
 const root = document.documentElement
 const $ = s => document.querySelector(s)
@@ -152,9 +153,24 @@ requestAnimationFrame(function tick (t) { lenis?.raf(t); draw(); requestAnimatio
 
 /* ---------- flight request: checks in the browser, sends nothing ---------- */
 const form = $('form'), done = $('.done')
-const F = Object.fromEntries(['seats', 'from', 'to', 'date', 'email'].map(k => [k, form.elements[k]]))
-const iso = d => new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10)
-F.date.min = iso(new Date())
+const F = Object.fromEntries(['seats', 'from', 'to', 'date', 'email'].map(k => [k, form.querySelector(`[name=${k}]`)]))
+const day = $('#date'), field = k => k === 'date' ? day : F[k]
+calendar({ button: day, input: F.date, dialog: $('#cal') })
+$('.go').disabled = false
+
+// long entries shrink to stay whole in their field, down to 16px
+const pen = document.createElement('canvas').getContext('2d')
+function fit (el) {
+  el.style.fontSize = ''
+  const c = getComputedStyle(el), full = parseFloat(c.fontSize), room = el.clientWidth - parseFloat(c.paddingLeft) - parseFloat(c.paddingRight) - 2
+  pen.font = `${c.fontWeight} ${full}px ${c.fontFamily}`
+  const need = pen.measureText(el.value).width + el.value.length * (parseFloat(c.letterSpacing) || 0)
+  if (need > room) el.style.fontSize = Math.max(16, Math.floor(full * room / need * 10) / 10) + 'px'
+}
+const words = [F.from, F.to, F.email], fitAll = () => words.forEach(fit)
+words.forEach(el => ['input', 'change'].forEach(t => el.addEventListener(t, () => fit(el))))
+addEventListener('resize', fitAll)
+document.fonts.ready.then(fitAll)
 const rules = {
   seats: v => /^\d+$/.test(v) && +v >= 1 && +v <= 16 ? '' : 'Enter how many of you are flying, from 1 to 16.',
   from: v => v.length > 1 ? '' : 'Enter the city or airfield you are leaving from.',
@@ -166,20 +182,19 @@ const rules = {
 const check = k => {
   const msg = rules[k](F[k].value.trim())
   $(`#${k}-e`).textContent = msg
-  msg ? F[k].setAttribute('aria-invalid', 'true') : F[k].removeAttribute('aria-invalid')
+  k === 'date' ? day.classList.toggle('bad', !!msg) : msg ? F[k].setAttribute('aria-invalid', 'true') : F[k].removeAttribute('aria-invalid')
   return !msg
 }
 let tried = false
 for (const k in F) F[k].addEventListener('input', () => {
-  if (k === 'date') F.date.classList.toggle('set', !!F.date.value)
   done.textContent = ''
   if (tried) { check(k); if (k === 'from' && F.to.value) check('to') }
 })
 form.addEventListener('submit', ev => {
   ev.preventDefault(); tried = true
   const bad = Object.keys(F).filter(k => !check(k))
-  if (bad.length) { done.textContent = ''; F[bad[0]].focus(); return }
-  const day = new Date(F.date.value + 'T12:00').toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })
-  done.textContent = `${F.from.value.trim()} to ${F.to.value.trim()}, ${day}: everything checks out. Nothing was sent, because Halvane does not exist.`
+  if (bad.length) { done.textContent = ''; field(bad[0]).focus(); return }
+  const when = parse(F.date.value).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })
+  done.textContent = `${F.from.value.trim()} to ${F.to.value.trim()}, ${when}: everything checks out. Nothing was sent, because Halvane does not exist.`
   done.focus({ preventScroll: true })
 })

@@ -68,18 +68,31 @@
         <span class="bit">Fly <span class="f"><input id="seats" name="seats" type="number" inputmode="numeric" min="1" max="16" placeholder="4" aria-label="Number of passengers" aria-describedby="seats-e" required></span> of us</span>
         <span class="bit">from <span class="f"><input id="from" name="from" type="text" autocomplete="off" placeholder="Geneva" aria-label="Leaving from" aria-describedby="from-e" maxlength="60" required></span></span>
         <span class="bit">to <span class="f"><input id="to" name="to" type="text" autocomplete="off" placeholder="Olbia" aria-label="Going to" aria-describedby="to-e" maxlength="60" required></span></span>
-        <span class="bit">on <span class="f"><input id="date" name="date" type="date" aria-label="Date of departure" aria-describedby="date-e" required></span></span>
+        <span class="bit">on <span class="f"><button type="button" id="date" aria-haspopup="dialog" aria-expanded="false" aria-controls="cal" aria-label="Date of departure, not chosen" aria-describedby="date-e">choose a day</button><input name="date" type="hidden"></span></span>
         <span class="bit">Reply to <span class="f wide"><input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" aria-label="Your email" aria-describedby="email-e" required></span></span>
       </p>
       <ul class="errors">
         <li id="seats-e"></li><li id="from-e"></li><li id="to-e"></li><li id="date-e"></li><li id="email-e"></li>
       </ul>
       <div class="send">
-        <button type="submit">Request this flight</button>
+        <button type="submit" class="go" disabled>Request this flight</button>
         <p>Halvane is a fictional company. This form checks your entries in the browser and sends nothing.</p>
       </div>
       <p class="done" role="status" tabindex="-1"></p>
     </form>
+    <dialog class="cal" id="cal" aria-label="Choose a departure date">
+      <div class="cal-in">
+        <div class="cal-top">
+          <button type="button" class="cal-step" aria-label="Previous month"></button>
+          <p class="cal-month" aria-live="polite"></p>
+          <button type="button" class="cal-step next" aria-label="Next month"></button>
+        </div>
+        <table role="grid" aria-label="Days of the month">
+          <thead><tr><th scope="col" abbr="Monday">M</th><th scope="col" abbr="Tuesday">T</th><th scope="col" abbr="Wednesday">W</th><th scope="col" abbr="Thursday">T</th><th scope="col" abbr="Friday">F</th><th scope="col" abbr="Saturday">S</th><th scope="col" abbr="Sunday">S</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </dialog>
     <p class="enormous" aria-hidden="true">Depart</p>
     <footer>
       <p>Halvane is a portfolio concept, not a real operator.</p>

@@ -14,7 +14,7 @@ Intermediate files go to /tmp and to a scratch path that is hard-coded in the sc
 
 ## Checks
 With `npm run preview` running: `node tools/shots.mjs 3840x2160` takes screenshots, and `node tools/check.mjs` covers the
-form, focus, reduced motion and sideways overflow. Both expect a global Playwright.
+form, focus, reduced motion and sideways overflow. `node tools/form.mjs` covers the calendar, autofill and a long email. All expect a global Playwright.
 
 ## Known limits
 - The landscape window is native or smaller up to 3840 x 2160. A taller screen of the same width (3840 x 2400) enlarges it by about 11%.
