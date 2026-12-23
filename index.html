@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Halvane, private flights</title>
+<meta name="description" content="Halvane flies you privately, when you are ready, to the runway nearest your door. A fictional company and portfolio concept.">
+<meta name="theme-color" content="#1b1511">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+<a class="skip" href="#request">Skip to the flight request</a>
+<main>
+  <section class="stage" id="top" aria-label="Through the window">
+    <div class="view">
+      <div class="sky" aria-hidden="true">
+        <picture>
+          <source type="image/avif" srcset="/img/sky-1800.avif 1800w, /img/sky-3200.avif 3200w, /img/sky-5184.avif 5184w" sizes="max(125vw, 188vh)">
+          <img src="/img/sky-1800.webp" srcset="/img/sky-1800.webp 1800w, /img/sky-3200.webp 3200w, /img/sky-5184.webp 5184w" sizes="max(125vw, 188vh)" alt="" fetchpriority="high">
+        </picture>
+      </div>
+      <div class="mist" aria-hidden="true"></div>
+
+      <h2 class="landing"><span class="word soft">Soft</span> <span class="word land">landing</span></h2>
+      <picture class="jet">
+        <source type="image/avif" srcset="/img/jet-900.avif 900w, /img/jet-1500.avif 1500w, /img/jet-2600.avif 2600w, /img/jet-4200.avif 4200w" sizes="(max-aspect-ratio: 1/1) 150vw, 76vw">
+        <img src="/img/jet-1500.webp" srcset="/img/jet-900.webp 900w, /img/jet-1500.webp 1500w, /img/jet-2600.webp 2600w, /img/jet-4200.webp 4200w" sizes="(max-aspect-ratio: 1/1) 150vw, 76vw" width="4200" height="1103" alt="A white and navy private jet on approach, wheels down">
+      </picture>
+
+      <picture class="frame">
+        <source media="(max-aspect-ratio: 1/1)" type="image/avif" srcset="/img/window-tall-800.avif 800w, /img/window-tall-1200.avif 1200w, /img/window-tall-2000.avif 2000w" sizes="max(100vw, 54vh)">
+        <source media="(max-aspect-ratio: 1/1)" type="image/webp" srcset="/img/window-tall-800.webp 800w, /img/window-tall-1200.webp 1200w, /img/window-tall-2000.webp 2000w" sizes="max(100vw, 54vh)">
+        <source type="image/avif" srcset="/img/window-wide-1600.avif 1600w, /img/window-wide-2400.avif 2400w, /img/window-wide-3840.avif 3840w" sizes="max(100vw, 178vh)">
+        <img src="/img/window-wide-2400.webp" srcset="/img/window-wide-1600.webp 1600w, /img/window-wide-2400.webp 2400w, /img/window-wide-3840.webp 3840w" sizes="max(100vw, 178vh)" alt="An aircraft cabin window in low sun, with a floor of cloud outside" fetchpriority="high">
+      </picture>
+      <canvas class="zoom" aria-hidden="true"></canvas>
+
+      <h1 class="lines">
+        <span class="line left">Leave when you are ready.</span>
+        <span class="line right">Land close to your door.</span>
+      </h1>
+      <header class="top">
+        <a class="name" href="#top">Halvane</a>
+        <a class="ask" href="#request">Request a flight</a>
+      </header>
+    </div>
+  </section>
+
+  <section class="ground">
+    <p class="big">Drive up to the aircraft, step aboard, and it leaves. If you are late, it waits.</p>
+    <picture class="cabin">
+      <source type="image/avif" srcset="/img/cabin-800.avif 800w, /img/cabin-1400.avif 1400w, /img/cabin-2400.avif 2400w, /img/cabin-4032.avif 4032w" sizes="(max-aspect-ratio: 1/1) 125vh, 100vw">
+      <img src="/img/cabin-1400.webp" srcset="/img/cabin-800.webp 800w, /img/cabin-1400.webp 1400w, /img/cabin-2400.webp 2400w, /img/cabin-4032.webp 4032w" sizes="(max-aspect-ratio: 1/1) 125vh, 100vw" width="4032" height="3024" loading="lazy" decoding="async" alt="Inside a private jet: cream leather armchairs facing a polished walnut table">
+    </picture>
+    <div class="cabin-text">
+      <h2>Sit where you like.</h2>
+      <p>Tell us where you need to be and when. We choose the runway closest to it, then an aircraft that can use it. Eat, sleep or hold your meeting; the cabin is yours until the door opens.</p>
+    </div>
+  </section>
+
+  <section class="request" id="request" aria-labelledby="req">
+    <h2 id="req" class="vh">Request a flight</h2>
+    <form novalidate>
+      <p class="sentence">
+        <span class="bit">Fly <span class="f"><input id="seats" name="seats" type="number" inputmode="numeric" min="1" max="16" placeholder="4" aria-label="Number of passengers" aria-describedby="seats-e" required></span> of us</span>
+        <span class="bit">from <span class="f"><input id="from" name="from" type="text" autocomplete="off" placeholder="Geneva" aria-label="Leaving from" aria-describedby="from-e" maxlength="60" required></span></span>
+        <span class="bit">to <span class="f"><input id="to" name="to" type="text" autocomplete="off" placeholder="Olbia" aria-label="Going to" aria-describedby="to-e" maxlength="60" required></span></span>
+        <span class="bit">on <span class="f"><input id="date" name="date" type="date" aria-label="Date of departure" aria-describedby="date-e" required></span></span>
+        <span class="bit">Reply to <span class="f wide"><input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" aria-label="Your email" aria-describedby="email-e" required></span></span>
+      </p>
+      <ul class="errors">
+        <li id="seats-e"></li><li id="from-e"></li><li id="to-e"></li><li id="date-e"></li><li id="email-e"></li>
+      </ul>
+      <div class="send">
+        <button type="submit">Request this flight</button>
+        <p>Halvane is a fictional company. This form checks your entries in the browser and sends nothing.</p>
+      </div>
+      <p class="done" role="status" tabindex="-1"></p>
+    </form>
+    <p class="enormous" aria-hidden="true">Depart</p>
+    <footer>
+      <p>Halvane is a portfolio concept, not a real operator.</p>
+      <p>Photographs from Pexels</p>
+    </footer>
+  </section>
+</main>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
