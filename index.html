@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="still">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -15,12 +15,13 @@
 <main>
   <section class="stage" id="top" aria-label="Through the window">
     <div class="view">
-      <div class="sky" aria-hidden="true">
-        <picture>
-          <source type="image/avif" srcset="/img/sky-1800.avif 1800w, /img/sky-3200.avif 3200w, /img/sky-5184.avif 5184w" sizes="max(125vw, 188vh)">
-          <img src="/img/sky-1800.webp" srcset="/img/sky-1800.webp 1800w, /img/sky-3200.webp 3200w, /img/sky-5184.webp 5184w" sizes="max(125vw, 188vh)" alt="" fetchpriority="high">
-        </picture>
-      </div>
+      <picture class="sky" aria-hidden="true">
+        <source media="(max-aspect-ratio: 1/1)" type="image/avif" srcset="/img/sky-1800.avif 1800w, /img/sky-3200.avif 3200w, /img/sky-5184.avif 5184w" sizes="max(125vw, 188vh)">
+        <source media="(max-aspect-ratio: 1/1)" type="image/webp" srcset="/img/sky-1800.webp 1800w, /img/sky-3200.webp 3200w, /img/sky-5184.webp 5184w" sizes="max(125vw, 188vh)">
+        <source type="image/avif" srcset="/img/open-1920.avif 1920w, /img/open-3840.avif 3840w" sizes="max(100vw, 178vh)">
+        <img src="/img/open-1920.webp" srcset="/img/open-1920.webp 1920w, /img/open-3840.webp 3840w" sizes="max(100vw, 178vh)" alt="" loading="lazy">
+      </picture>
+      <canvas class="air" aria-hidden="true"></canvas>
       <div class="mist" aria-hidden="true"></div>
 
       <h2 class="landing"><span class="word soft">Soft</span> <span class="word land">landing</span></h2>
@@ -33,7 +34,7 @@
         <source media="(max-aspect-ratio: 1/1)" type="image/avif" srcset="/img/window-tall-800.avif 800w, /img/window-tall-1200.avif 1200w, /img/window-tall-2000.avif 2000w" sizes="max(100vw, 54vh)">
         <source media="(max-aspect-ratio: 1/1)" type="image/webp" srcset="/img/window-tall-800.webp 800w, /img/window-tall-1200.webp 1200w, /img/window-tall-2000.webp 2000w" sizes="max(100vw, 54vh)">
         <source type="image/avif" srcset="/img/window-wide-1600.avif 1600w, /img/window-wide-2400.avif 2400w, /img/window-wide-3840.avif 3840w" sizes="max(100vw, 178vh)">
-        <img src="/img/window-wide-2400.webp" srcset="/img/window-wide-1600.webp 1600w, /img/window-wide-2400.webp 2400w, /img/window-wide-3840.webp 3840w" sizes="max(100vw, 178vh)" alt="An aircraft cabin window in low sun, with a floor of cloud outside" fetchpriority="high">
+        <img src="/img/window-wide-2400.webp" srcset="/img/window-wide-1600.webp 1600w, /img/window-wide-2400.webp 2400w, /img/window-wide-3840.webp 3840w" sizes="max(100vw, 178vh)" alt="An aircraft cabin window looking out over a floor of cloud" fetchpriority="high">
       </picture>
       <canvas class="zoom" aria-hidden="true"></canvas>
 

@@ -21,25 +21,27 @@ a{color:inherit;text-underline-offset:.3em;text-decoration-thickness:1px}
 /* one pinned view: window, sky, jet */
 .stage{height:620vh;position:relative;background:var(--cabin)}
 .view{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;isolation:isolate}
-.sky,.frame,.zoom,.lines{position:absolute;inset:0}
-.sky{inset:-12.5%;will-change:transform;transform:scale(.8)}
+.sky,.air,.frame,.zoom,.lines{position:absolute;inset:0}
 .sky img{width:100%;height:100%;object-fit:cover;object-position:50% 0}
-.frame img{width:100%;height:100%;object-fit:cover}
-.zoom{width:100%;height:100%;visibility:hidden}
-.top{position:absolute;inset:0 0 auto;display:flex;justify-content:space-between;align-items:baseline;padding:calc(var(--edge)*.62) var(--edge);color:var(--sand)}
+.frame img{width:100%;height:100%;object-fit:cover;object-position:50% 100%}
+.air,.zoom{width:100%;height:100%;visibility:hidden}
+.js .sky{display:none}
+.top{position:absolute;inset:0 0 auto;display:flex;justify-content:space-between;align-items:baseline;padding:calc(var(--edge)*.62) var(--edge);color:#f7efe6;transition:color .3s}
+.view::after{content:"";position:absolute;inset:0 0 auto;height:26%;background:linear-gradient(rgb(27 21 17/.46),rgb(27 21 17/.3) 34%,rgb(27 21 17/.09) 72%,transparent);pointer-events:none;z-index:1}
+.top{z-index:3}.lines{z-index:2}
 .name{font-size:1.35rem;font-weight:600;letter-spacing:-.02em;text-decoration:none}
 .ask{font-size:1rem}
-.lines{color:var(--sand);font-weight:400;font-size:clamp(1.4rem,2.2vw,6rem);line-height:1.16;letter-spacing:-.03em;pointer-events:none}
-.line{position:absolute;top:50%;translate:0 -50%;width:7.4em;text-wrap:balance}
-.left{left:var(--edge)}
-.right{right:var(--edge);width:6.5em}
+.lines{color:var(--ink);font-weight:500;font-size:3.15vw;line-height:1.08;letter-spacing:-.05em;pointer-events:none}
+.line{position:absolute;top:19vh;width:8em}
+.left{left:14.5vw}
+.right{right:20.5vw;text-align:right}
 
 .mist{position:absolute;inset:auto 0 0;height:55%;background:linear-gradient(to top,var(--cloud) 4%,transparent);opacity:0}
-.landing{position:absolute;inset:0;font-weight:500;font-size:18.6vw;line-height:.8;letter-spacing:-.065em;color:var(--ink)}
+.landing{position:absolute;z-index:2;inset:0;font-weight:500;font-size:18.6vw;line-height:.8;letter-spacing:-.065em;color:var(--ink)}
 .word{position:absolute;will-change:transform}
 .soft{left:calc(var(--edge)*.8);top:15vh;color:#f3ebe2}
-.land{right:var(--edge);bottom:16vh}
-.jet{position:absolute;left:12vw;top:calc(50% - 10vw);width:76vw;will-change:transform}
+.land{right:var(--edge);bottom:12.5vh}
+.jet{position:absolute;z-index:2;left:17.5vw;top:calc(50% - 11.2vw);width:76vw;will-change:transform}
 .jet img{width:100%;height:auto}
 .js .jet,.js .word{visibility:hidden}
 
@@ -62,7 +64,7 @@ input:hover{border-color:var(--sand)}
 input:focus-visible{outline-offset:.08em}
 #seats{width:1.9em;appearance:textfield;-moz-appearance:textfield;text-align:center}
 #seats::-webkit-inner-spin-button{appearance:none;margin:0}
-#date{width:7.7em}
+#date{width:8.9em}
 #date:not(.set)::-webkit-datetime-edit{color:#8d7d70}
 #date::-webkit-calendar-picker-indicator{width:.7em;height:.7em;cursor:pointer;opacity:.7}
 .wide input{width:10.4em;max-width:100%}
@@ -80,9 +82,12 @@ button:active{background:var(--amber)}
 footer{display:flex;justify-content:space-between;gap:1rem 2rem;flex-wrap:wrap;padding:1.6rem var(--edge) 2rem;font-size:.95rem;color:#b9aa9c}
 
 @media (max-aspect-ratio:1/1){
+  .js .sky{display:block;inset:-12.5%;will-change:transform;transform:scale(.8)}
+  .frame img{object-position:50% 50%}
   .stage{height:520vh}
-  .lines{font-size:clamp(1.45rem,6.6vw,5rem);text-align:center}
-  .line,.right{left:var(--edge);right:var(--edge);width:auto;translate:none}
+  .lines{font-size:clamp(1.45rem,6.6vw,5rem);line-height:1.16;letter-spacing:-.03em;font-weight:400;color:var(--sand);text-align:center}
+  .line,.right{left:var(--edge);right:var(--edge);width:auto;text-align:center;text-wrap:balance}
+  .view::after{content:none}
   .left{top:11.5svh}
   .right{top:auto;bottom:9svh}
   .landing{font-size:25vw}
@@ -105,7 +110,8 @@ footer{display:flex;justify-content:space-between;gap:1rem 2rem;flex-wrap:wrap;p
 /* no zoom: the window, then the jet, each as a still */
 .still .stage{height:auto;background:none}
 .still .view{position:relative;height:200svh;top:auto}
-.still .sky{inset:0;transform:none}
+.still .sky{inset:100svh 0 0}
+@media (max-aspect-ratio:1/1){.still .frame{background:url(/img/sky-1800.webp) 50% 0/cover}}
 .still .frame,.still .lines{height:100svh;inset:0 0 auto}
 .still .landing,.still .jet{visibility:visible}
 .still .landing{inset:100svh 0 0}
